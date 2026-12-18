@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="full-screen" content="yes" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="360-fullscreen" content="true" />
+    <meta name="renderer" content="webkit" />
+    <meta name="force-rendering" content="webkit" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <style type="text/css">
+      @font-face {
+        font-family: "main";
+        src: url(b1548501101319e6ce00.woff2);
+      }
+      .fonts .font1 {
+        font-family: "main";
+        position: absolute;
+        left: -1000px;
+      }
+
+      body {
+        background-color: #fff;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #game-canvas {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        -o-transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+        -moz-transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+      }
+
+      .preloader {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        background-size: 100% 100%;
+      }
+
+      /* HTML: <div class="loader"></div> */
+      .loader {
+        position: absolute;
+        top: 67%;
+        left: 50%;
+        margin: -37.5px 0 0 -37.5px;
+
+        width: 75px;
+        height: 75px;
+        padding: 8px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #21c783;
+        --_m: conic-gradient(#0000 10%, #000),
+          linear-gradient(#000 0 0) content-box;
+        -webkit-mask: var(--_m);
+        mask: var(--_m);
+        -webkit-mask-composite: source-out;
+        mask-composite: subtract;
+        animation: l3 1s infinite linear;
+      }
+      @keyframes l3 {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+    </style>
+    <script>
+      window["Globals"] = { locale: "en", platform: "poki" };
+    </script>
+    <script defer="defer" src="./scripts/bundle.min.js"></script>
+    <script
+      src="./poki-sdk-hoist-a2821c03da2a763252e138fb0f46e3b5de37a37d.js"
+      type="text/javascript"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      .m8FXBR {
+        overflow: hidden;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 99999;
+      }
+
+      .m8FXBR.t_E9eW {
+        position: fixed;
+      }
+
+      .nAM_hf {
+        background: #000;
+        backdrop-filter: blur(10px);
+
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+      }
+
+      .qmpUYt {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+
+      .qmpUYt.qWB0AN {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        z-index: 99999;
+        cursor: pointer;
+      }
+
+      .aPwh82 {
+        position: absolute;
+        z-index: 9999;
+        top: 0;
+
+        padding-top: 10%;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        color: #fff;
+
+        font: 700 15pt "Arial", sans-serif;
+        font-weight: bold;
+        letter-spacing: 1px;
+        transition: 0.1s ease-in-out;
+        line-height: 1em;
+
+        display: none;
+      }
+
+      .qQtYdx {
+        background: rgba(0, 43, 80, 0.5);
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 11;
+      }
+
+      .PBq_cb {
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+      }
+
+      .PBq_cb:hover .qQtYdx {
+        background: rgba(0, 43, 80, 0.7);
+      }
+
+      .o_W9J9 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 12;
+      }
+
+      .o_W9J9:before {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        display: block;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+        background-color: rgba(0, 0, 0, 0.6);
+        transition: background-color 0.5s ease;
+        animation: 1s linear infinite vCajRE;
+        z-index: 12;
+      }
+
+      .o_W9J9:after {
+        content: "";
+        position: absolute;
+        display: block;
+        box-sizing: border-box;
+        border-color: transparent transparent transparent #fff;
+        border-style: solid;
+        border-width: 26px 0 26px 40px;
+        pointer-events: none;
+        animation: 1s linear infinite vCajRE;
+        left: 6px;
+        z-index: 12;
+      }
+
+      @keyframes vCajRE {
+        0% {
+          transform: translate(-50%, -50%) scale(0.95);
+        }
+        70% {
+          transform: translate(-50%, -50%) scale(1.1);
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(0.95);
+        }
+      }
+
+      .mRoqOt {
+        background: #b8c7dd;
+        width: 100%;
+        height: 5px;
+        position: absolute;
+        bottom: 0;
+        z-index: 9999;
+      }
+
+      ._p4ryH {
+        position: relative;
+        bottom: 0px;
+        background: #009cff;
+        height: 100%;
+        width: 0%;
+        transition: width 0.5s;
+        transition-timing-function: linear;
+      }
+
+      .LI2Nug {
+        bottom: 10px;
+        position: absolute;
+        left: 10px;
+        z-index: 9999;
+        color: #fff;
+        font: 700 9pt "Arial", sans-serif;
+        filter: drop-shadow(0 0 0.2rem black);
+      }
+
+      .pkttBY {
+        display: block;
+        pointer-events: auto;
+      }
+
+      .pkttBY .nAM_hf {
+        opacity: 1;
+      }
+
+      .Q94dIO {
+        display: none;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <script
+    src="./scripts/v2/poki-sdk.js"
+    async=""
+  ></script>
+  <body style="overflow: hidden">
+    <div class="fonts"><div class="font1">.</div></div>
+    <canvas
+      id="game-canvas"
+      width="1821"
+      height="1024"
+      style="width: 836px; height: 470px; touch-action: none; cursor: inherit"
+    ></canvas>
+  </body>
+</html>

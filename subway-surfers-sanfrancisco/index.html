@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Subway Surfers SanFrancisco - Fun HTML5 Game | Blink Games</title>
+	<meta name="description"
+		content="Play Subway Surfers SanFrancisco, a fun HTML5 game by Blink Games. Enjoy exciting levels and challenge your skills directly in your browser.">
+	<meta name="keywords"
+		content="Subway Surfers SanFrancisco, HTML5 game, browser game, Blink Games, online games, free games">
+	<meta name="author" content="Blink Games">
+
+	<script type="text/javascript" src="./4399.js"></script>
+
+	<script>
+		window.config = {
+			loader: 'unity',
+			debug: false,
+			maxRatio: 16 / 9,
+			minRatio: 9 / 16,
+
+			title: 'Subway Surfers',
+			thumbnail: '95ecfe06a0f7a6d1f0e2933041121dee.jpg',
+			numScreenshots: 4,
+
+			unityVersion: '2019.4.18f1',
+			unityWebglBuildUrl: 'Build\/SanFrancisco.json',
+
+			fileSize: 35,
+			cachedDecompressedFileSizes: {
+				'SanFrancisco.asm.code.unityweb': 9077143,
+				'SanFrancisco.asm.framework.unityweb': 86369,
+				'SanFrancisco.asm.memory.unityweb': 951447,
+				'SanFrancisco.data.unityweb': 18323917,
+				'SanFrancisco.wasm.code.unityweb': 7279617,
+				'SanFrancisco.wasm.framework.unityweb': 90693,
+			},
+		};
+	</script>
+</head>
+
+<body>
+	<script>
+		if (!window.config.unityWebglLoaderUrl) {
+			var versionSplit = window.config.unityVersion ? window.config.unityVersion.split(".") : [], year = versionSplit[0], minor = versionSplit[1];
+			window.config.unityWebglLoaderUrl = "./UnityLoader.2019.2.js";
+
+		}
+	</script>
+	<script src="../blink-sdk.js"></script>
+
+	<script src="./unity.js"></script>
+	<script src="./UnityLoader.2019.2.js"></script>
+	<script>
+		
+		(function () {
+			const oldOpen = window.open;
+
+			window.open = function (url, target) {
+				if (url && (
+					url.includes("qureka") ||
+					url.includes("mark.") ||
+					url.includes("intro/question")
+				)) {
+					url = "javascript:voide(0);";        // your blank/home
+					target = "_self"; // ✅ force same tab
+				}
+				return oldOpen.call(window, url, target);
+			};
+
+			const oldAssign = window.location.assign;
+			window.location.assign = function (url) {
+				if (url && url.includes("qureka")) {
+					window.location.href = "javascript:voide(0);"; // ✅ same tab redirect
+					return;
+				}
+				return oldAssign.call(window.location, url);
+			};
+		})();
+
+	</script>
+</body>
+
+</html>

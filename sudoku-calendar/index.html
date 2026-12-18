@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+  <title>Sudoku - the classic logic puzzle game by supernice.games</title>
+  <meta name="description"
+    content="Start up your brain and enjoy this beautifully designed Sudoku. Useful hints help you along the way." />
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icon-16.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Sudoku" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Play Sudoku - the classic puzzle game" />
+
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <style>
+    body,
+    canvas {
+      touch-action: none;
+      -webkit-user-select: none;
+      background: #000;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    body {
+      overflow: hidden;
+      position: fixed;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    #preloader-overlay {
+      touch-action: none;
+      -webkit-user-select: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      background-image: linear-gradient(#10000c, #26091b, #3b1d11);
+    }
+
+    .supernice {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+
+    .preloader {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .game-icon {
+      margin: 6px;
+    }
+
+    .loading-ring {
+      position: absolute;
+      transform-origin: center;
+      overflow: visible;
+      animation-name: round-round-round;
+      animation-duration: 2.5s;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes round-round-round {
+      0% {
+        transform: rotate(0);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-ring-circle {
+      stroke-dashoffset: 0;
+      stroke-dasharray: 10 490;
+      transform-origin: center;
+      animation-name: dash-rotation-compensation, dash;
+      animation-duration: 6s, 1.5s;
+      animation-timing-function: step-end, ease;
+      animation-iteration-count: infinite, infinite;
+    }
+
+    @keyframes dash {
+      0% {
+        stroke-dasharray: 0 490;
+        stroke-dashoffset: 0;
+      }
+
+      50% {
+        stroke-dasharray: 368 490;
+        stroke-dashoffset: 0;
+      }
+
+      100% {
+        stroke-dasharray: 0 490;
+        stroke-dashoffset: -368;
+      }
+    }
+
+    @keyframes dash-rotation-compensation {
+      0% {
+        transform: rotate(0);
+      }
+
+      25% {
+        transform: rotate(-90deg);
+      }
+
+      50% {
+        transform: rotate(-180deg);
+      }
+
+      75% {
+        transform: rotate(-270deg);
+      }
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    .hide {
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+  </style>
+  <script src="./poki-sdk-hoist-a2821c03da2a763252e138fb0f46e3b5de37a37d.js" type="text/javascript"
+    crossorigin="anonymous"></script>
+  <style>
+    .m8FXBR {
+      overflow: hidden;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 99999;
+    }
+
+    .m8FXBR.t_E9eW {
+      position: fixed;
+    }
+
+    .nAM_hf {
+      background: #000;
+      backdrop-filter: blur(10px);
+
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .qmpUYt {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .qmpUYt.qWB0AN {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 99999;
+      cursor: pointer;
+    }
+
+    .aPwh82 {
+      position: absolute;
+      z-index: 9999;
+      top: 0;
+
+      padding-top: 10%;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      color: #fff;
+
+      font: 700 15pt "Arial", sans-serif;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: 0.1s ease-in-out;
+      line-height: 1em;
+
+      display: none;
+    }
+
+    .qQtYdx {
+      background: rgba(0, 43, 80, 0.5);
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 11;
+    }
+
+    .PBq_cb {
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+    }
+
+    .PBq_cb:hover .qQtYdx {
+      background: rgba(0, 43, 80, 0.7);
+    }
+
+    .o_W9J9 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 12;
+    }
+
+    .o_W9J9:before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      display: block;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+      background-color: rgba(0, 0, 0, 0.6);
+      transition: background-color 0.5s ease;
+      animation: 1s linear infinite vCajRE;
+      z-index: 12;
+    }
+
+    .o_W9J9:after {
+      content: "";
+      position: absolute;
+      display: block;
+      box-sizing: border-box;
+      border-color: transparent transparent transparent #fff;
+      border-style: solid;
+      border-width: 26px 0 26px 40px;
+      pointer-events: none;
+      animation: 1s linear infinite vCajRE;
+      left: 6px;
+      z-index: 12;
+    }
+
+    @keyframes vCajRE {
+      0% {
+        transform: translate(-50%, -50%) scale(0.95);
+      }
+
+      70% {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(0.95);
+      }
+    }
+
+    .mRoqOt {
+      background: #b8c7dd;
+      width: 100%;
+      height: 5px;
+      position: absolute;
+      bottom: 0;
+      z-index: 9999;
+    }
+
+    ._p4ryH {
+      position: relative;
+      bottom: 0px;
+      background: #009cff;
+      height: 100%;
+      width: 0%;
+      transition: width 0.5s;
+      transition-timing-function: linear;
+    }
+
+    .LI2Nug {
+      bottom: 10px;
+      position: absolute;
+      left: 10px;
+      z-index: 9999;
+      color: #fff;
+      font: 700 9pt "Arial", sans-serif;
+      filter: drop-shadow(0 0 0.2rem black);
+    }
+
+    .pkttBY {
+      display: block;
+      pointer-events: auto;
+    }
+
+    .pkttBY .nAM_hf {
+      opacity: 1;
+    }
+
+    .Q94dIO {
+      display: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <script src="./scripts/v2/poki-sdk.js"></script>
+  <script src="./index.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // Current domain
+      var hostname = window.location.hostname;
+
+      // Allowed domains (decoded from Base64 in original script)
+      var allowedDomains = [
+      ];
+
+      // Function to check if domain is allowed
+      var isAllowed = allowedDomains.some(function (domain) {
+        // If domain starts with "." → allow subdomains
+        if (domain.charAt(0) === ".") {
+          return hostname.indexOf(domain, hostname.length - domain.length) !== -1;
+        }
+        // Exact match
+        else {
+          return hostname === domain;
+        }
+      });
+
+      // If NOT allowed → redirect to Poki sitelock page
+      //   if (!isAllowed) {
+      //     window.location.href = "https://poki.com/sitelock";
+
+      //     // Prevent embedding inside iframe
+      //     if (window.top.location !== window.location) {
+      //       window.top.location = window.location;
+      //     }
+      //   }
+
+    })();
+  </script>
+
+</body>
+
+</html>

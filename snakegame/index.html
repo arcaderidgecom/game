@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Snake v8</title>
+  <link rel="icon" href="favicon.ico" type="image/png" />
+  <link rel="stylesheet" href="main.css" />
+</head>
+<div id="gameOverDialog" class="dialog hidden">
+  <div class="dialog-content">
+    <h2>Game Over 💀</h2>
+    <p id="finalScore"></p>
+    <div class="dialog-buttons">
+      <button id="restartBtn">🔄 Restart</button>
+      <button id="homeBtn">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<body>
+  <!-- 🔥 Header -->
+  <header class="header">
+    <div id="scoreContainer">
+      <div class="scoreBoard"> Food: <span id="pointsEarned">0</span></div>
+      <div class="scoreBoard">Blocks: <span id="blocksTravelled">0</span></div>
+    </div>
+    <nav>
+      <button id="navRestartBtn">🔄 Restart</button>
+    </nav>
+  </header>
+
+  <!-- Game -->
+  <main>
+    <!-- #gameContainer is the main game board-->
+    <div id="gameContainer"></div>
+
+    <!-- Scoreboard -->
+
+
+    <!-- On-screen controllers (mobile only) -->
+    <div id="onScreenControllers">
+      <button id="leftButton">◀️</button>
+      <div>
+        <button id="upButton">🔼</button>
+        <button id="downButton">🔽</button>
+      </div>
+      <button id="rightButton">▶️</button>
+    </div>
+  </main>
+  <script src="jscript.js"></script>
+  <script>
+    // Wrap original actions with ad logic
+    function goHomeAction() {
+      window.location.href = "../snakegame/";
+    }
+
+    function restartGameAction() {
+      window.location.reload();
+    }
+
+    // Use buttons from dialog and header
+    const restartBtn = document.getElementById('restartBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const navRestartBtn = document.getElementById('navRestartBtn');
+    const navHomeBtn = document.getElementById('navHomeBtn');
+
+    restartBtn.addEventListener('click', () => restartGameAction());
+    navRestartBtn.addEventListener('click', () => restartGameAction());
+    navHomeBtn.addEventListener('click', () => goHomeAction());
+
+
+    (function () {
+      const oldOpen = window.open;
+
+      window.open = function (url, target) {
+        if (url && (
+          url.includes("qureka") ||
+          url.includes("mark.") ||
+          url.includes("intro/question")
+        )) {
+          url = "javascript:voide(0);";        // your blank/home
+          target = "_self"; // ✅ force same tab
+        }
+        return oldOpen.call(window, url, target);
+      };
+
+      const oldAssign = window.location.assign;
+      window.location.assign = function (url) {
+        if (url && url.includes("qureka")) {
+          window.location.href = "javascript:voide(0);"; // ✅ same tab redirect
+          return;
+        }
+        return oldAssign.call(window.location, url);
+      };
+    })();
+  </script>
+  <script src="../adsopenhelper.js"></script>
+</body>
+
+</html>
